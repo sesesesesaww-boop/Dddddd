@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">AutoAccessibility</string>
+    <string name="accessibility_service_label">AutoAccessibility Controller</string>
+    <string name="accessibility_service_description">Finds a configured text label in one selected app and can click that matching accessible control or scroll its content when enabled.</string>
+</resources>
