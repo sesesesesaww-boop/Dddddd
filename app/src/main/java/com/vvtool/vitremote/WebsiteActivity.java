@@ -1,4 +1,5 @@
 package com.vvtool.vitremote;
+import android.os.Build;
 import android.app.Activity;import android.os.Bundle;import android.view.View;import android.webkit.*;import android.net.Uri;import android.widget.Toast;
 public class WebsiteActivity extends Activity {
     private WebView web;
