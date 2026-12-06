@@ -8,6 +8,10 @@ object AccessibilityConfig {
     const val KEY_AUTO_SCROLL = "auto_scroll"
     const val KEY_SCROLL_AFTER_MISS = "scroll_after_miss"
     const val KEY_DELAY = "click_delay_ms"
+    const val KEY_TASKS = "saved_tasks_json"
+    const val KEY_ACTIVE_TASK = "active_task_name"
+    const val KEY_STEPS = "active_task_steps"
+    const val KEY_STEP_INDEX = "active_task_step_index"
 
     // Generic labels that can trigger consequential actions are deliberately blocked.
     val blockedLabels = setOf(
