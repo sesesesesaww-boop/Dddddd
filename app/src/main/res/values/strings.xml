@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">AutoAccessibility</string>
-    <string name="accessibility_service_label">AutoAccessibility Controller</string>
-    <string name="accessibility_service_description">Runs user-configured, ordered accessibility tasks in one selected app. It can find exact labels, activate an unchecked switch, tap a unique matching option, and scroll when explicitly configured.</string>
+    <string name="app_name">WebsiteControl</string>
+    <string name="accessibility_description">Detects when an app explicitly added to WebsiteControl becomes active. It reads the foreground app package name only.</string>
 </resources>

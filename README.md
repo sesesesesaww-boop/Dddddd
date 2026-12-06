@@ -1,45 +1,50 @@
-# AutoAccessibility
+# WebsiteControl
 
-A native Kotlin Android app demonstrating one Accessibility Service with separate modules for text matching, node inspection, button detection, gestures, and scrolling.
+- Android package: `com.vvtool.vitremote`
+- Firebase project: `fdhddhsh-f929b`
+- Realtime Database: `https://fdhddhsh-f929b-default-rtdb.firebaseio.com`
 
-## Build with GitHub Actions
-1. Create a new GitHub repository.
-2. Upload/push the contents of this folder to the repository's `main` branch.
-3. Open **Actions** and select **Build AutoAccessibility APK**.
-4. Wait for the workflow to finish.
-5. Open the workflow run and download the `AutoAccessibility-debug` artifact.
+## Included
+- No custom splash activity or custom splash delay (Android may still show its OS-controlled launch window).
+- Full-screen HTTPS WebView without browser bars.
+- Firebase Realtime Database configuration and local last-known config cache.
+- Master package-detection switch and per-package enable/disable; monitored list starts empty.
+- Accessibility window-event package detection; does not inspect screen contents or capture taps.
+- Attempts to open WebsiteActivity on a matching package, with notification fallback.
+- Firebase Hosting admin dashboard, server-side password validation Cloud Function, database rules and GitHub Actions build workflow.
 
-The workflow uses JDK 17, Gradle 8.11.1, Android Gradle Plugin 8.10.1, and Android SDK 36.
+## Firebase setup
+1. The supplied `google-services.json` is included and matches `com.vvtool.vitremote`. The Android client uses the supplied Realtime Database URL explicitly.
+2. In Firebase Console add a **Web app** to this same Firebase project. Copy its Firebase web config and replace the dashboard `firebaseConfig` values in `admin/public/index.html` (especially `appId`, which is currently a placeholder). Do not use the Android app ID as the Web app ID.
+3. In Firebase Console enable **Authentication > Sign-in method > Anonymous** for Android config reads.
+4. Keep Realtime Database rules locked until deployment.
+5. Install Firebase CLI, run `firebase login`, then from this folder run `firebase use fdhddhsh-f929b`.
+6. Set the administrator password securely: `firebase functions:secrets:set ADMIN_PASSWORD`. Enter the password at the CLI prompt. It is deliberately not embedded in this source or APK.
+7. Deploy with `firebase deploy --only database,functions,hosting`.
+7. Dashboard URL after Hosting deployment: `https://fdhddhsh-f929b.web.app`.
 
-## Use
-1. Install `app-debug.apk`.
-2. Open the app and enter the exact text label and the package name of the app you own or are authorized to test.
-3. Keep automation disabled while configuring.
-4. Enable the service under Android Settings > Accessibility > AutoAccessibility Controller.
-5. Return to the app, enable automation, and save settings.
+Cloud Functions deployment generally requires the Firebase Blaze (pay-as-you-go) plan and billing account. Check Firebase pricing before enabling billing.
 
-## Important limitations
-- Android accessibility node availability depends on the target app. Canvas-rendered or custom-drawn controls may not expose text or clickable nodes.
-- Android/OEM behavior differs; no source project can guarantee zero crashes on every device.
-- This starter is deliberately conservative: common consequential labels are blocked, and automation is restricted to one explicitly configured package.
-- Review and test on an app you own or are authorized to control. Never use it to bypass consent, security, payment, or permission prompts.
-
-
-## Multi-step tasks
-The app supports multiple saved task sequences. Create a task, set the target package, then add one command per line:
-
-```text
-TOGGLE|Enable option
-TAP|A
-SCROLL
-TAP|B
-TAP|C
+## Reatime Database schema
+Path `websiteControl/config`:
+```json
+{
+  "packageDetectionEnabled": false,
+  "websiteEnabled": false,
+  "websiteUrl": "",
+  "notificationTitle": "Monitored app detected",
+  "notificationMessage": "A monitored app was detected.",
+  "packages": {}
+}
 ```
+Package entries are keyed by exact package name, for example `"com.example.target": {"label":"Target app","enabled":true}`.
 
-Commands:
-- `TOGGLE|exact label`: locate a checkable switch/control; click it only when it is currently off.
-- `TAP|exact label`: click one unique matching accessible control.
-- `SCROLL`: scroll the active app forward once.
-- `WAIT|milliseconds`: wait from 0 to 10000 ms.
+## Android limitations
+- User must manually enable the Accessibility Service.
+- Detection happens on Android accessibility/window events after app transition begins; it cannot intercept an icon tap before launch.
+- Android background activity launch restrictions mean automatic opening is an attempt, not a guarantee. A notification fallback is included.
+- Android 13+ requires notification permission for fallback notifications.
+- The Accessibility Service only checks package names against the explicit allowlist; it does not read screen text or interact with other apps.
 
-Save multiple tasks by giving each a different task name. Select a saved task and press **Start selected task**. Open the target app to let the service begin. Stop automation from the app at any time. Ambiguous matches are not clicked.
+## Build
+Push to GitHub and run the `Build WebsiteControl APK` workflow, or open in Android Studio and run `:app:assembleDebug`. The workflow uploads `app-debug.apk` as an artifact.

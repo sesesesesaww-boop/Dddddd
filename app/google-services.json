@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "136306641410",
+    "project_id": "fdhddhsh-f929b",
+    "storage_bucket": "fdhddhsh-f929b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:136306641410:android:ea0e76eeb1470b7ce0751b",
+        "android_client_info": {
+          "package_name": "com.vvtool.vitremote"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBE7Q-XsV7ZLfC8IbKwob3JslB26ioP4qE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
