@@ -1,8 +1,0 @@
-{
-  "rules": {
-    "websiteControl": {
-      "config": { ".read": "auth != null", ".write": "auth != null && auth.uid == 'admin'" },
-      "history": { ".read": "auth != null && auth.uid == 'admin'", ".write": "auth != null && auth.uid == 'admin'" }
-    }
-  }
-}
